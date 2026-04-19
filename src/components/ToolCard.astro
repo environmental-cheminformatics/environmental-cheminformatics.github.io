@@ -1,0 +1,113 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  badge: string;
+  badgeVariant?: 'green' | 'blue';
+  iconBg?: string;
+  icon: 'molecule' | 'chart' | 'plus';
+}
+
+const {
+  title,
+  description,
+  badge,
+  badgeVariant = 'green',
+  iconBg = '#1b2a4a',
+  icon,
+} = Astro.props;
+---
+
+<article class="tool-card">
+  <div class="card-header">
+    <div class="icon-box" style={`background: ${iconBg}`}>
+      {icon === 'molecule' && (
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#74c69d" stroke-width="1.5">
+          <circle cx="10" cy="10" r="4"/>
+          <circle cx="4"  cy="5"  r="2"/>
+          <circle cx="16" cy="5"  r="2"/>
+          <line x1="8"  y1="8"  x2="5"  y2="6"/>
+          <line x1="12" y1="8"  x2="15" y2="6"/>
+        </svg>
+      )}
+      {icon === 'chart' && (
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#e8edf5" stroke-width="1.5">
+          <polyline points="3,14 7,9 11,12 17,5"/>
+          <circle cx="17" cy="5" r="2"/>
+        </svg>
+      )}
+      {icon === 'plus' && (
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#e8edf5" stroke-width="1.5">
+          <rect x="3" y="3" width="14" height="14" rx="2"/>
+          <path d="M7 10h6M10 7v6"/>
+        </svg>
+      )}
+    </div>
+    <span class:list={['badge', badgeVariant === 'blue' ? 'badge-blue' : 'badge-green']}>
+      {badge}
+    </span>
+  </div>
+  <h3 class="card-title">{title}</h3>
+  <p class="card-desc">{description}</p>
+</article>
+
+<style>
+  .tool-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: default;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(27, 42, 74, 0.1);
+    border-color: rgba(27, 42, 74, 0.16);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 11px;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-green { background: #e8f4ee; color: var(--forest); }
+  .badge-blue  { background: #e6f1fb; color: var(--cerulean); }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+</style>

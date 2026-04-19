@@ -1,0 +1,563 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Logo from '../components/Logo.astro';
+import ToolCard from '../components/ToolCard.astro';
+
+const tools = [
+  {
+    title: 'ChemTox Mapper',
+    description: 'Maps chemical exposure pathways across aquatic and terrestrial ecosystems using curated toxicological databases.',
+    badge: 'Open source',
+    badgeVariant: 'green' as const,
+    iconBg: '#1b2a4a',
+    icon: 'molecule' as const,
+  },
+  {
+    title: 'EnviroSMILES DB',
+    description: 'Curated SMILES database of environmental contaminants with bioactivity scores and regulatory status.',
+    badge: 'API ready',
+    badgeVariant: 'blue' as const,
+    iconBg: '#185fa5',
+    icon: 'chart' as const,
+  },
+  {
+    title: 'EcoRisk Predict',
+    description: 'ML-driven ecological risk prediction for emerging pollutants — from structure to hazard in seconds.',
+    badge: 'In development',
+    badgeVariant: 'green' as const,
+    iconBg: '#2d6a4f',
+    icon: 'plus' as const,
+  },
+];
+
+const values = [
+  {
+    label: 'Rigorous Science',
+    body: 'Every tool is grounded in peer-reviewed cheminformatics methods and validated against real environmental datasets.',
+  },
+  {
+    label: 'Open by Default',
+    body: 'Our core tools are open source. We believe access to chemical data science should not be gated by budget or expertise.',
+  },
+  {
+    label: 'Actionable Insight',
+    body: 'We translate complex chemical data into decisions — helping NGOs, regulators, and industry act with confidence.',
+  },
+];
+---
+
+<Layout>
+  <Navbar />
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-logo">
+        <Logo variant="dark" size={80} />
+      </div>
+
+      <p class="hero-eyebrow">Environmental Cheminformatics</p>
+
+      <h1 class="hero-headline">
+        Chemistry meets<br />
+        <span class="accent">planetary health.</span>
+      </h1>
+
+      <p class="hero-tagline">Tools for a healthier planet</p>
+
+      <p class="hero-body">
+        We apply rigorous cheminformatics to environmental and human health challenges —
+        helping organisations lacking in-house expertise automate their workflows and
+        make sense of complex chemical data.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#tools" class="btn-primary">Explore tools</a>
+        <a href="#about" class="btn-ghost">Our mission</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ─── VALUES ───────────────────────────────────────────────────────── -->
+  <section class="values-section" id="about">
+    <div class="container">
+      <p class="section-eyebrow reveal">Our approach</p>
+      <h2 class="section-heading reveal reveal-delay-1">
+        Cheminformatics expertise,<br />environmental purpose.
+      </h2>
+
+      <div class="values-grid">
+        {values.map((v, i) => (
+          <div class={`value-card reveal reveal-delay-${i + 1}`}>
+            <div class="value-dot"></div>
+            <h3 class="value-label">{v.label}</h3>
+            <p class="value-body">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TOOLS ─────────────────────────────────────────────────────────── -->
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <p class="section-eyebrow reveal">What we build</p>
+      <h2 class="section-heading reveal reveal-delay-1">Our tools</h2>
+      <p class="section-sub reveal reveal-delay-2">
+        Open-source cheminformatics software purpose-built for environmental science.
+      </p>
+
+      <div class="tools-grid">
+        {tools.map((tool, i) => (
+          <div class={`reveal reveal-delay-${i + 1}`}>
+            <ToolCard {...tool} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RESEARCH STRIP ───────────────────────────────────────────────── -->
+  <section class="research-strip" id="research">
+    <div class="container research-inner">
+      <div class="research-text reveal">
+        <p class="section-eyebrow light">Research</p>
+        <h2 class="research-heading">
+          Built on science.<br />Validated in the field.
+        </h2>
+        <p class="research-body">
+          Our work draws from computational toxicology, QSAR modelling, and
+          environmental fate prediction. We collaborate with academic partners
+          and open data initiatives to ensure every tool reflects the state of
+          the art.
+        </p>
+      </div>
+      <div class="research-visual reveal reveal-delay-2" aria-hidden="true">
+        <Logo variant="light" size={160} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ──────────────────────────────────────────────────────────── -->
+  <section class="cta-section" id="contact">
+    <div class="container cta-inner reveal">
+      <h2 class="cta-heading">
+        Ready to bring cheminformatics<br />to your environmental challenge?
+      </h2>
+      <p class="cta-sub">
+        We work with NGOs, regulators, and industry — from scoping to deployment.
+      </p>
+      <a href="mailto:contact@environmental-cheminformatics.org" class="btn-cta">
+        Get in touch
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <Logo variant="dark" size={32} iconOnly />
+        <div>
+          <span class="footer-name">Environmental Cheminformatics</span>
+          <span class="footer-tag">Tools for a healthier planet</span>
+        </div>
+      </div>
+      <p class="footer-copy">
+        &copy; {new Date().getFullYear()} Environmental Cheminformatics
+      </p>
+    </div>
+  </footer>
+</Layout>
+
+<!-- Scroll-reveal observer -->
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+
+<style>
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── Shared typography ───────────────────────────────────────────────── */
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cerulean);
+    margin-bottom: 14px;
+  }
+
+  .section-eyebrow.light { color: var(--muted-navy); }
+
+  .section-heading {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+
+  /* ── Hero ────────────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--navy);
+    padding: 120px 32px 80px;
+  }
+
+  /* Dot grid + radial glow */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(74, 144, 217, 0.18) 0%, transparent 65%),
+      radial-gradient(circle, rgba(116, 198, 157, 0.07) 1px, transparent 1px) 0 0 / 28px 28px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 680px;
+  }
+
+  .hero-logo {
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-navy);
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .hero-headline {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 500;
+    color: var(--frost);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .accent { color: var(--leaf); }
+
+  .hero-tagline {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cerulean-light);
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-body {
+    font-size: 16px;
+    color: var(--muted-navy);
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: var(--forest);
+    color: var(--frost);
+    padding: 12px 28px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #3a8562;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
+    color: var(--frost);
+    padding: 12px 28px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted-navy);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeDown 1s 1s ease both, pulse 2.5s 2s ease-in-out infinite;
+  }
+
+  /* ── Values ──────────────────────────────────────────────────────────── */
+  .values-section {
+    background: var(--frost);
+    padding: 96px 0;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .value-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s;
+  }
+
+  .value-card:hover {
+    box-shadow: 0 8px 28px rgba(27, 42, 74, 0.08);
+  }
+
+  .value-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--leaf);
+    margin-bottom: 16px;
+  }
+
+  .value-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .value-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── Tools ───────────────────────────────────────────────────────────── */
+  .tools-section {
+    background: white;
+    padding: 96px 0;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  /* ── Research strip ──────────────────────────────────────────────────── */
+  .research-strip {
+    background: var(--navy);
+    padding: 96px 0;
+  }
+
+  .research-inner {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+
+  .research-text {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .research-heading {
+    font-size: clamp(22px, 3.5vw, 28px);
+    font-weight: 500;
+    color: var(--frost);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  .research-body {
+    font-size: 14px;
+    color: var(--muted-navy);
+    line-height: 1.8;
+    max-width: 440px;
+  }
+
+  .research-visual {
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA ─────────────────────────────────────────────────────────────── */
+  .cta-section {
+    background: var(--forest);
+    padding: 96px 0;
+  }
+
+  .cta-inner {
+    text-align: center;
+  }
+
+  .cta-heading {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 500;
+    color: var(--frost);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    color: rgba(232, 237, 245, 0.7);
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--frost);
+    color: var(--forest);
+    padding: 13px 32px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ── Footer ──────────────────────────────────────────────────────────── */
+  .footer {
+    background: var(--navy);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+    padding: 40px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--frost);
+  }
+
+  .footer-tag {
+    display: block;
+    font-size: 11px;
+    color: var(--muted-navy);
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted-navy);
+  }
+
+  /* ── Animations ──────────────────────────────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 1;   }
+  }
+</style>

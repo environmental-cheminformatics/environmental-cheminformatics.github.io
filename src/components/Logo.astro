@@ -1,0 +1,48 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  size?: number;
+  iconOnly?: boolean;
+}
+
+const { variant = 'dark', size = 52, iconOnly = false } = Astro.props;
+
+const isLight = variant === 'light';
+const pathStroke     = isLight ? '#2d6a4f' : '#74c69d';
+const centerStroke   = isLight ? '#1b2a4a' : '#e8edf5';
+const sideStroke     = isLight ? '#185fa5' : '#4a90d9';
+const outerStroke    = isLight ? '#2d6a4f' : '#74c69d';
+const circleFill     = isLight ? '#e8edf5' : '#1b2a4a';
+---
+
+{iconOnly ? (
+  <svg width={size} height={size} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+    <path
+      d="M26 4 Q26 18 16 23 Q6 28 11 40 Q16 50 26 48 Q36 50 41 40 Q46 28 36 23 Q26 18 26 4Z"
+      fill="none" stroke={pathStroke} stroke-width="2"
+    />
+    <circle cx="26" cy="26" r="6" fill="none" stroke={centerStroke} stroke-width="1.8" />
+    <circle cx="16" cy="23" r="4" fill="none" stroke={sideStroke} stroke-width="1.4" />
+    <circle cx="36" cy="23" r="4" fill="none" stroke={sideStroke} stroke-width="1.4" />
+    <line x1="22" y1="26" x2="16" y2="23" stroke={sideStroke} stroke-width="1.2" />
+    <line x1="30" y1="26" x2="36" y2="23" stroke={sideStroke} stroke-width="1.2" />
+  </svg>
+) : (
+  <svg width={size} height={size} viewBox="0 0 52 52" fill="none" aria-hidden="true">
+    <circle cx="26" cy="26" r="26" fill={circleFill} />
+    <path
+      d="M26 10 Q26 20 18 24 Q10 28 14 38 Q18 46 26 44 Q34 46 38 38 Q42 28 34 24 Q26 20 26 10Z"
+      fill="none" stroke={pathStroke} stroke-width="1.6"
+    />
+    <circle cx="26" cy="26" r="5"  fill="none" stroke={centerStroke} stroke-width="1.4" />
+    <line x1="26" y1="21" x2="26" y2="10" stroke={centerStroke} stroke-width="1" stroke-dasharray="2 2" />
+    <circle cx="18" cy="24" r="3" fill="none" stroke={sideStroke}   stroke-width="1.2" />
+    <circle cx="34" cy="24" r="3" fill="none" stroke={sideStroke}   stroke-width="1.2" />
+    <line x1="21" y1="26" x2="18" y2="24" stroke={sideStroke} stroke-width="1" />
+    <line x1="31" y1="26" x2="34" y2="24" stroke={sideStroke} stroke-width="1" />
+    <circle cx="14" cy="38" r="2.5" fill="none" stroke={outerStroke} stroke-width="1.2" />
+    <circle cx="38" cy="38" r="2.5" fill="none" stroke={outerStroke} stroke-width="1.2" />
+    <line x1="24" y1="31" x2="16" y2="37" stroke={outerStroke} stroke-width="1" />
+    <line x1="28" y1="31" x2="36" y2="37" stroke={outerStroke} stroke-width="1" />
+  </svg>
+)}
